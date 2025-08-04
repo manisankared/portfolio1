@@ -1,7 +1,18 @@
-import React, { useEffect, memo, useMemo } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import React, { useEffect, memo, useMemo } from "react";
+import { HashLink as Link } from "react-router-hash-link";
+import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react";
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
+const certificateData = [
+  { id: 1, image: "/certificates/photo1.png" },
+  { id: 2, image: "/certificates/photo2.png" },
+  { id: 3, image: "/certificates/photo3.png" },
+  { id: 4, image: "/certificates/photo4.png" },
+  { id: 5, image: "/certificates/photo5.png" },
+  { id: 6, image: "/certificates/photo6.png" },
+];
+
 
 // Memoized Components
 const Header = memo(() => (
@@ -21,7 +32,7 @@ const Header = memo(() => (
       data-aos-duration="800"
     >
       <Sparkles className="w-5 h-5 text-purple-400" />
-      Transforming ideas into digital experiences
+      Building intelligent solutions from vision to reality
       <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
   </div>
@@ -50,7 +61,7 @@ const ProfileImage = memo(() => (
           <div className="absolute inset-0 bg-gradient-to-t from-purple-500/20 via-transparent to-blue-500/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
           
           <img
-            src="/Photo.jpg"
+            src="/photo1.png"
             alt="Profile"
             className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
             loading="lazy"
@@ -155,142 +166,121 @@ const AboutPage = () => {
   }, []);
 
   // Memoized stats data
-  const statsData = useMemo(() => [
-    {
-      icon: Code,
-      color: "from-[#6366f1] to-[#a855f7]",
-      value: totalProjects,
-      label: "Total Projects",
-      description: "Innovative web solutions crafted",
-      animation: "fade-right",
-    },
-    {
-      icon: Award,
-      color: "from-[#a855f7] to-[#6366f1]",
-      value: totalCertificates,
-      label: "Certificates",
-      description: "Professional skills validated",
-      animation: "fade-up",
-    },
-    {
-      icon: Globe,
-      color: "from-[#6366f1] to-[#a855f7]",
-      value: YearExperience,
-      label: "Years of Experience",
-      description: "Continuous learning journey",
-      animation: "fade-left",
-    },
-  ], [totalProjects, totalCertificates, YearExperience]);
+const statsData = useMemo(() => [
+  {
+    icon: Code,
+    color: "from-[#6366f1] to-[#a855f7]",
+    value: totalProjects,
+    label: "Practice Projects",
+    description: "Learning by building hands-on",
+    animation: "fade-right",
+  },
+  {
+    icon: Award,
+    color: "from-[#a855f7] to-[#6366f1]",
+    value: totalCertificates,
+    label: "Certificates",
+    description: "Professional skills validated",
+    animation: "fade-up",
+  },
+  {
+    icon: Globe,
+    color: "from-[#6366f1] to-[#a855f7]",
+    value: YearExperience,
+    label: "Years of Learning",
+    description: "Growing through daily practice and projects",
+    animation: "fade-left",
+  },
+], [totalProjects, totalCertificates, YearExperience]);
+
+const certificateImages = useMemo(() => [
+    "/certificates/photo1.png",
+    "/certificates/photo2.png",
+    "/certificates/photo3.png",
+    "/certificates/photo4.png",
+    "/certificates/photo5.png",
+    "/certificates/photo6.png",
+  ], []);
 
   return (
-    <div
-      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" 
-      id="About"
-    >
-      <Header />
-
+    <div className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" id="About">
       <div className="w-full mx-auto pt-8 sm:pt-12 relative">
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="space-y-6 text-center lg:text-left">
-            <h2 
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold"
-              data-aos="fade-right"
-              data-aos-duration="1000"
-            >
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                Hello, I'm
-              </span>
-              <span 
-                className="block mt-2 text-gray-200"
-                data-aos="fade-right"
-                data-aos-duration="1300"
-              >
-                Eki Zulfar Rachman
-              </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" data-aos="fade-right">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">Hello, I'm</span>
+              <span className="block mt-2 text-gray-200">Manisankar</span>
             </h2>
-            
-            <p 
-              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
-              data-aos="fade-right"
-              data-aos-duration="1500"
-            >
-             Seorang lulusan Teknik Jaringan Komputer dan Telekomunikasi yang memiliki ketertarikan besar dalam pengembangan Front-End. Saya berfokus pada menciptakan pengalaman digital yang menarik dan selalu berusaha memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
+            <p className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4">
+              "An AI and Software Engineer with a strong foundation in full-stack web and mobile application development..."
             </p>
 
-               {/* Quote Section */}
-      <div 
-        className="relative bg-gradient-to-br from-[#6366f1]/5 via-transparent to-[#a855f7]/5 border border-gradient-to-r border-[#6366f1]/30 rounded-2xl p-4 my-6 backdrop-blur-md shadow-2xl overflow-hidden"
-        data-aos="fade-up"
-        data-aos-duration="1700"
-      >
-        {/* Floating orbs background */}
-        <div className="absolute top-2 right-4 w-16 h-16 bg-gradient-to-r from-[#6366f1]/20 to-[#a855f7]/20 rounded-full blur-xl"></div>
-        <div className="absolute -bottom-4 -left-2 w-12 h-12 bg-gradient-to-r from-[#a855f7]/20 to-[#6366f1]/20 rounded-full blur-lg"></div>
-        
-        {/* Quote icon */}
-        <div className="absolute top-3 left-4 text-[#6366f1] opacity-30">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
-          </svg>
-        </div>
-        
-        <blockquote className="text-gray-300 text-center lg:text-left italic font-medium text-sm relative z-10 pl-6">
-          "Leveraging AI as a professional tool, not a replacement."
-        </blockquote>
-      </div>
-
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="https://drive.google.com/drive/folders/1BOm51Grsabb3zj6Xk27K-iRwI1zITcpo" className="w-full lg:w-auto">
-              <button 
-                data-aos="fade-up"
-                data-aos-duration="800"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl "
-              >
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Download CV
-              </button>
+            {/* Resume & Projects Buttons */}
+            <div className="flex flex-col lg:flex-row items-center gap-4">
+              <a href="https://drive.google.com/file/d/1m5BmaMg9rLH4AFdGxZGm39x6LSWrwUb7/view?usp=drive_link" className="w-full lg:w-auto">
+                <button className="sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium hover:scale-105 transition-all shadow-lg">
+                  <FileText className="w-4 h-4 inline mr-2" /> Resume
+                </button>
               </a>
               <a href="#Portofolio" className="w-full lg:w-auto">
-              <button 
-                data-aos="fade-up"
-                data-aos-duration="1000"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#a855f7]/10 "
-              >
-                <Code className="w-4 h-4 sm:w-5 sm:h-5" /> View Projects
-              </button>
+                <button className="sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] hover:bg-[#a855f7]/10 font-medium hover:scale-105 transition-all">
+                  <Code className="w-4 h-4 inline mr-2" /> View Projects
+                </button>
               </a>
             </div>
           </div>
 
           <ProfileImage />
         </div>
-
-        <a href="#Portofolio">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 cursor-pointer">
-            {statsData.map((stat) => (
-              <StatCard key={stat.label} {...stat} />
-            ))}
-          </div>
-        </a>
       </div>
 
-      <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-20px); }
-        }
-        @keyframes spin-slower {
-          to { transform: rotate(360deg); }
-        }
-        .animate-bounce-slow {
-          animation: bounce 3s infinite;
-        }
-        .animate-pulse-slow {
-          animation: pulse 3s infinite;
-        }
-        .animate-spin-slower {
-          animation: spin-slower 8s linear infinite;
-        }
-      `}</style>
+{/* ✅ Certificates Grid Section */}
+<div id="Certificates" className="mt-16" data-aos="fade-up" data-aos-duration="1000">
+  <h3 className="text-2xl sm:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] mb-6 text-center">
+    Certifications
+  </h3>
+
+  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    {certificateImages.slice(0, 3).map((src, index) => (
+      <div
+        key={index}
+        className="overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow-md hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+        data-aos="zoom-in-up"
+        data-aos-delay={index * 100}
+      >
+        <a href={src} target="_blank" rel="noopener noreferrer">
+          <img
+            src={src}
+            alt={`Certificate ${index + 1}`}
+            className="w-full h-auto object-cover"
+            loading="eager"
+          />
+        </a>
+        <div className="text-center p-2">
+          <a
+            href={src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-purple-400 hover:underline"
+          >
+            View Certificate
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+        {/* ✅ View All Certificates Button */}
+        <div className="text-center mt-6">
+          <Link
+            to="/certificates"
+            className="inline-block px-4 py-2 rounded-md text-purple-400 border border-purple-400 hover:bg-purple-400/10 transition-all text-sm sm:text-base"
+          >
+            View All Certificates →
+          </Link>
+        </div>
+      </div>
+      
     </div>
   );
 };

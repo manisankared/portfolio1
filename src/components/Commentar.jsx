@@ -6,62 +6,73 @@ import "aos/dist/aos.css";
 import { supabase } from '../supabase';
 
 
-const Comment = memo(({ comment, formatDate, index, isPinned = false }) => (
-    <div 
-        className={`px-4 pt-4 pb-2 rounded-xl border transition-all group hover:shadow-lg hover:-translate-y-0.5 ${
-            isPinned 
-                ? 'bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/30 hover:bg-gradient-to-r hover:from-indigo-500/15 hover:to-purple-500/15' 
-                : 'bg-white/5 border-white/10 hover:bg-white/10'
-        }`}
-    >
-        {isPinned && (
-            <div className="flex items-center gap-2 mb-3 text-indigo-400">
-                <Pin className="w-4 h-4" />
-                <span className="text-xs font-medium uppercase tracking-wide">Pinned Comment</span>
-            </div>
-        )}
-        <div className="flex items-start gap-3">
-            {comment.profile_image ? (
-                <img
-                    src={comment.profile_image}
-                    alt={`${comment.user_name}'s profile`}
-                    className={`w-10 h-10 rounded-full object-cover border-2 flex-shrink-0  ${
-                        isPinned ? 'border-indigo-500/50' : 'border-indigo-500/30'
-                    }`}
-                    loading="lazy"
-                />
-            ) : (
-                <div className={`p-2 rounded-full text-indigo-400 group-hover:bg-indigo-500/30 transition-colors ${
-                    isPinned ? 'bg-indigo-500/30' : 'bg-indigo-500/20'
-                }`}>
-                    <UserCircle2 className="w-5 h-5" />
-                </div>
-            )}
-            <div className="flex-grow min-w-0">
-                <div className="flex items-center justify-between gap-4 mb-2">
-                    <div className="flex items-center gap-2">
-                        <h4 className={`font-medium truncate ${
-                            isPinned ? 'text-indigo-200' : 'text-white'
-                        }`}>
-                            {comment.user_name}
-                        </h4>
-                        {isPinned && (
-                            <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 rounded-full">
-                                Admin
-                            </span>
-                        )}
-                    </div>
-                    <span className="text-xs text-gray-400 whitespace-nowrap">
-                        {formatDate(comment.created_at)}
-                    </span>
-                </div>
-                <p className="text-gray-300 text-sm break-words leading-relaxed relative bottom-2">
-                    {comment.content}
-                </p>
-            </div>
+const Comment = memo(({ comment, formatDate, index, isPinned = false, onPin, currentUserName }) => (
+  <div 
+    className={`px-4 pt-4 pb-2 rounded-xl border transition-all group hover:shadow-lg hover:-translate-y-0.5 ${
+      isPinned 
+        ? 'bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/30 hover:bg-gradient-to-r hover:from-indigo-500/15 hover:to-purple-500/15' 
+        : 'bg-white/5 border-white/10 hover:bg-white/10'
+    }`}
+  >
+    {isPinned && (
+      <div className="flex items-center gap-2 mb-3 text-indigo-400">
+        <Pin className="w-4 h-4" />
+        <span className="text-xs font-medium uppercase tracking-wide">Pinned Comment</span>
+      </div>
+    )}
+    <div className="flex items-start gap-3">
+      {comment.profile_image ? (
+        <img
+          src={comment.profile_image}
+          alt={`${comment.user_name}'s profile`}
+          className={`w-10 h-10 rounded-full object-cover border-2 flex-shrink-0  ${
+            isPinned ? 'border-indigo-500/50' : 'border-indigo-500/30'
+          }`}
+          loading="lazy"
+        />
+      ) : (
+        <div className={`p-2 rounded-full text-indigo-400 group-hover:bg-indigo-500/30 transition-colors ${
+          isPinned ? 'bg-indigo-500/30' : 'bg-indigo-500/20'
+        }`}>
+          <UserCircle2 className="w-5 h-5" />
         </div>
+      )}
+      <div className="flex-grow min-w-0">
+        <div className="flex items-center justify-between gap-4 mb-2">
+          <div className="flex items-center gap-2">
+            <h4 className={`font-medium truncate ${
+              isPinned ? 'text-indigo-200' : 'text-white'
+            }`}>
+              {comment.user_name}
+            </h4>
+            {isPinned && (
+              <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 rounded-full">
+                Admin
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-gray-400 whitespace-nowrap">
+              {formatDate(comment.created_at)}
+            </span>
+            {comment.user_name === currentUserName && !isPinned && (
+              <button
+                onClick={() => onPin(comment.id)}
+                className="text-xs text-indigo-400 hover:text-indigo-300 transition ml-2"
+              >
+                📌 Pin
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="text-gray-300 text-sm break-words leading-relaxed relative bottom-2">
+          {comment.content}
+        </p>
+      </div>
     </div>
+  </div>
 ));
+
 
 const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
     const [newComment, setNewComment] = useState('');
@@ -231,6 +242,25 @@ const Komentar = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
 
+    const [projects, setProjects] = useState([]);
+
+useEffect(() => {
+    const fetchProjects = async () => {
+        const { data, error } = await supabase
+            .from('projects')
+            .select('*');
+
+        if (error) {
+            console.error('Error fetching projects:', error);
+        } else {
+            setProjects(data);
+        }
+    };
+
+    fetchProjects();
+}, []);
+
+
     useEffect(() => {
         // Initialize AOS
         AOS.init({
@@ -247,7 +277,8 @@ const Komentar = () => {
                     .from('portfolio_comments')
                     .select('*')
                     .eq('is_pinned', true)
-                    .single();
+                    .limit(1)
+                    .maybeSingle();
                 
                 if (error && error.code !== 'PGRST116') {
                     console.error('Error fetching pinned comment:', error);
@@ -265,45 +296,78 @@ const Komentar = () => {
         fetchPinnedComment();
     }, []);
 
+    const handlePinComment = async (commentId) => {
+  try {
+    await supabase
+      .from('portfolio_comments')
+      .update({ is_pinned: false })
+      .eq('is_pinned', true);
+
+    await supabase
+      .from('portfolio_comments')
+      .update({ is_pinned: true })
+      .eq('id', commentId);
+
+    const { data, error } = await supabase
+      .from('portfolio_comments')
+      .select('*')
+      .eq('is_pinned', true)
+      .limit(1)
+      .maybeSingle();
+
+    if (!error && data) {
+      setPinnedComment(data);
+      fetchComments?.();
+    }
+  } catch (error) {
+    console.error('Error pinning comment:', error);
+  }
+};
+
     // Fetch regular comments (excluding pinned) and set up real-time subscription
     useEffect(() => {
-        const fetchComments = async () => {
-            const { data, error } = await supabase
-                .from('portfolio_comments')
-                .select('*')
-                .eq('is_pinned', false)
-                .order('created_at', { ascending: false });
-            
-            if (error) {
-                console.error('Error fetching comments:', error);
-                return;
+    const fetchComments = async () => {
+        const { data, error } = await supabase
+            .from('portfolio_comments')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Error fetching comments:', error);
+            return;
+        }
+
+        // Separate pinned and regular comments
+        const pinned = data.find(comment => comment.is_pinned === true);
+        const others = data.filter(comment => comment.is_pinned !== true);
+
+        setPinnedComment(pinned || null);
+        setComments(others || []);
+    };
+
+    fetchComments();
+
+    // Real-time subscription: listen for *any* change on the table
+    const subscription = supabase
+        .channel('portfolio_comments_channel')
+        .on(
+            'postgres_changes',
+            {
+                event: '*',
+                schema: 'public',
+                table: 'portfolio_comments',
+            },
+            () => {
+                fetchComments(); // Refresh comments on insert/update/delete
             }
-            
-            setComments(data || []);
-        };
+        )
+        .subscribe();
 
-        fetchComments();
+    return () => {
+        supabase.removeChannel(subscription);
+    };
+}, []);
 
-        // Set up real-time subscription
-        const subscription = supabase
-            .channel('portfolio_comments')
-            .on('postgres_changes', 
-                { 
-                    event: '*', 
-                    schema: 'public', 
-                    table: 'portfolio_comments',
-                    filter: 'is_pinned=eq.false'
-                }, 
-                () => {
-                    fetchComments(); // Refresh comments when changes occur
-                }
-            )
-            .subscribe();
-
-        return () => {
-            subscription.unsubscribe();
-        };
-    }, []);
 
     const uploadImage = useCallback(async (imageFile) => {
         if (!imageFile) return null;
@@ -327,35 +391,39 @@ const Komentar = () => {
         return data.publicUrl;
     }, []);
 
-    const handleCommentSubmit = useCallback(async ({ newComment, userName, imageFile }) => {
-        setError('');
-        setIsSubmitting(true);
-        
-        try {
-            const profileImageUrl = await uploadImage(imageFile);
-            
-            const { error } = await supabase
-                .from('portfolio_comments')
-                .insert([
-                    {
-                        content: newComment,
-                        user_name: userName,
-                        profile_image: profileImageUrl,
-                        is_pinned: false,
-                        created_at: new Date().toISOString()
-                    }
-                ]);
+   const handleCommentSubmit = useCallback(async ({ newComment, userName, imageFile }) => {
+    setError('');
+    setIsSubmitting(true);
 
-            if (error) {
-                throw error;
-            }
-        } catch (error) {
-            setError('Failed to post comment. Please try again.');
-            console.error('Error adding comment: ', error);
-        } finally {
-            setIsSubmitting(false);
-        }
-    }, [uploadImage]);
+    try {
+        const profileImageUrl = await uploadImage(imageFile);
+
+        const { data, error } = await supabase
+            .from('portfolio_comments')
+            .insert([
+                {
+                    content: newComment,
+                    user_name: userName,
+                    profile_image: profileImageUrl,
+                    is_pinned: false,
+                    created_at: new Date().toISOString()
+                }
+            ])
+            .select()
+            .single(); // ✅ get the inserted comment back
+
+        if (error) throw error;
+
+        // ✅ Immediately show the new comment
+        setComments((prevComments) => [data, ...prevComments]);
+    } catch (error) {
+        setError('Failed to post comment. Please try again.');
+        console.error('Error adding comment: ', error);
+    } finally {
+        setIsSubmitting(false);
+    }
+}, [uploadImage]);
+
 
     const formatDate = useCallback((timestamp) => {
         if (!timestamp) return '';
@@ -403,6 +471,29 @@ const Komentar = () => {
                 <div>
                     <CommentForm onSubmit={handleCommentSubmit} isSubmitting={isSubmitting} error={error} />
                 </div>
+                
+                <div className="mt-8" data-aos="fade-up" data-aos-delay="150">
+                    <h3 className="text-lg font-semibold text-white mb-4"></h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {projects.length > 0 && (
+  <div className="mt-8" data-aos="fade-up" data-aos-delay="150">
+    <h3 className="text-lg font-semibold text-white mb-4">Projects</h3>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {projects.map((project) => (
+        <div
+          key={project.id}
+          className="p-4 bg-white/5 rounded-xl border border-white/10 text-white transition hover:shadow-lg hover:scale-[1.01]"
+        >
+          <h4 className="text-indigo-400 text-md font-semibold mb-1">{project.name}</h4>
+          <p className="text-sm text-gray-300">{project.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+                    </div>                                                                                                           
+                </div>
 
                 <div className="space-y-4 h-[328px] overflow-y-auto overflow-x-hidden custom-scrollbar pt-1 pr-1 " data-aos="fade-up" data-aos-delay="200">
                     {/* Pinned Comment */}
@@ -413,6 +504,8 @@ const Komentar = () => {
                                 formatDate={formatDate}
                                 index={0}
                                 isPinned={true}
+                                onPin={handlePinComment}           // ✅ Pass handler
+                                currentUserName="manisankar"  
                             />
                         </div>
                     )}
@@ -425,18 +518,21 @@ const Komentar = () => {
                         </div>
                     ) : (
                         comments.map((comment, index) => (
-                            <Comment 
-                                key={comment.id} 
-                                comment={comment} 
-                                formatDate={formatDate}
-                                index={index + (pinnedComment ? 1 : 0)}
-                                isPinned={false}
-                            />
-                        ))
+  <Comment 
+    key={comment.id} 
+    comment={comment} 
+    formatDate={formatDate}
+    index={index + (pinnedComment ? 1 : 0)}
+    isPinned={comment.id === pinnedComment?.id}
+    onPin={handlePinComment} // 👈 Add this
+    currentUserName="manisankar" // 👈 Replace with your admin username if needed
+  />
+))
+
                     )}
                 </div>
             </div>
-            <style jsx>{`
+            <style>{`
                 .custom-scrollbar::-webkit-scrollbar {
                     width: 6px;
                 }
