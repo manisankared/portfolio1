@@ -17,6 +17,11 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
 import { Code, Award, Boxes } from "lucide-react";
+import CertificateSection from "../components/CertificateSection";
+import TechStack from "../components/TechStack";
+import ProjectSection from "../components/ProjectSection";
+
+
 
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -72,6 +77,7 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
 );
 
 
+// 🟩 NEW: TabPanel component to display tab content conditionally
 function TabPanel({ children, value, index, ...other }) {
   return (
     <div
@@ -96,6 +102,7 @@ TabPanel.propTypes = {
   value: PropTypes.number.isRequired,
 };
 
+// 🟩 NEW: Accessibility helper for Tabs
 function a11yProps(index) {
   return {
     id: `full-width-tab-${index}`,
@@ -122,6 +129,7 @@ const techStacks = [
 export default function FullWidthTabs() {
   const theme = useTheme();
   const swiperRef = useRef(null);
+  const certificatesRef = useRef(null); 
   const [value, setValue] = useState(0);
   const [projects, setProjects] = useState([]);
   const [certificates, setCertificates] = useState([]);
@@ -167,8 +175,8 @@ export default function FullWidthTabs() {
     const cachedCertificates = localStorage.getItem("certificates");
 
     if (cachedProjects && cachedCertificates) {
-      setProjects(JSON.parse(cachedProjects));
-      setCertificates(JSON.parse(cachedCertificates));
+      //setProjects(JSON.parse(cachedProjects));
+      //setCertificates(JSON.parse(cachedCertificates));
       setIsLoading(false);
     }
 
@@ -247,6 +255,8 @@ export default function FullWidthTabs() {
           }}
           className="md:px-4"
         >
+
+
           <Tabs
             value={value}
             onChange={handleChange}
@@ -296,6 +306,29 @@ export default function FullWidthTabs() {
             <Tab icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />} label="Tech Stack" {...a11yProps(2)} />
           </Tabs>
         </AppBar>
+
+        <Swiper
+  onSlideChange={(swiper) => setValue(swiper.activeIndex)}
+  onSwiper={(swiper) => {
+    swiperRef.current = swiper;
+  }}
+>
+  <SwiperSlide>
+    {/* Projects content */}
+    <ProjectSection projects={projects} showAll={showAllProjects} />
+  </SwiperSlide>
+
+  <SwiperSlide>
+    {/* Certificates content */}
+    <CertificateSection certificates={certificates} showAll={showAllCertificates} />
+  </SwiperSlide>
+
+  <SwiperSlide>
+    {/* Tech stack content */}
+    <TechStack />
+  </SwiperSlide>
+</Swiper>
+
 
         <Swiper
           spaceBetween={30}
