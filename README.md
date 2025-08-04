@@ -6,7 +6,7 @@ Let me introduce myself, I'm **Eki Zulfar Rachman**. On this occasion, I'd like 
 
 ## 🚀 Live Demo
 
-**Website Link:** [https://www.eki.my.id/](https://www.mash.my.id/)
+**Website Link:** [https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/]https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/)
 
 ## 🛠️ Tech Stack
 
@@ -239,7 +239,7 @@ If you have any questions or need help with the setup, feel free to reach out\!
 
 **Eki Zulfar Rachman**
 
-  - Website: [https://www.eki.my.id/](https://www.eki.my.id/)
+  - Website: [https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/](https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/)
   - GitHub: [Manisankar](https://github.com/manisankared)
 
 -----

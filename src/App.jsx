@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { useState } from 'react';
+import { Link } from "react-router-dom";
 import "./index.css";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
@@ -13,6 +14,7 @@ import { AnimatePresence } from 'framer-motion';
 import notfound from "./Pages/404";
 import NotFoundPage from "./Pages/404";
 import CertificateGallery from "./Pages/CertificateGallery";
+
 
 const LandingPage = ({ showWelcome, setShowWelcome }) => {
   return (
