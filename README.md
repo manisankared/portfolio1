@@ -2,7 +2,7 @@
 
 Hello everyone\! 👋
 
-Let me introduce myself, I'm **Eki Zulfar Rachman**. On this occasion, I'd like to share the portfolio website project that I've developed.
+Let me introduce myself, I'm **Manisankar**. On this occasion, I'd like to share the portfolio website project that I've developed.
 
 ## 🚀 Live Demo
 
@@ -237,7 +237,7 @@ We would appreciate it if you decide to use this project. Please include proper 
 
 If you have any questions or need help with the setup, feel free to reach out\!
 
-**Eki Zulfar Rachman**
+**Manisankar**
 
   - Website: [https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/](https://portofolio-6gy48jqtc-manisankareds-projects.vercel.app/)
   - GitHub: [Manisankar](https://github.com/manisankared)

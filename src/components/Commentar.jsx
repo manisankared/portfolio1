@@ -475,22 +475,6 @@ useEffect(() => {
                 <div className="mt-8" data-aos="fade-up" data-aos-delay="150">
                     <h3 className="text-lg font-semibold text-white mb-4"></h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {projects.length > 0 && (
-  <div className="mt-8" data-aos="fade-up" data-aos-delay="150">
-    <h3 className="text-lg font-semibold text-white mb-4">Projects</h3>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {projects.map((project) => (
-        <div
-          key={project.id}
-          className="p-4 bg-white/5 rounded-xl border border-white/10 text-white transition hover:shadow-lg hover:scale-[1.01]"
-        >
-          <h4 className="text-indigo-400 text-md font-semibold mb-1">{project.name}</h4>
-          <p className="text-sm text-gray-300">{project.description}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-)}
 
                     </div>                                                                                                           
                 </div>

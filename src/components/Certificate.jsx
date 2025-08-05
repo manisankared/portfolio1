@@ -13,7 +13,7 @@ const Certificate = ({ ImgSertif }) => {
 	const handleClose = () => {
 		setOpen(false)
 	}
-
+console.log("Thumbnail Img Path:", ImgSertif);
 	return (
 		<Box component="div" sx={{ width: "100%" }}>
 			{/* Thumbnail Container */}
@@ -55,20 +55,24 @@ const Certificate = ({ ImgSertif }) => {
 							zIndex: 1,
 						},
 					}}>
-					<img
-						className="certificate-image"
-						src={ImgSertif}
-						alt="Certificate"
-						style={{
-							width: "100%",
-							height: "auto",
-							display: "block",
-							objectFit: "cover",
-							filter: "contrast(1.10) brightness(0.9) saturate(1.1)",
-							transition: "filter 0.3s ease",
-						}}
-						onClick={handleOpen}
-					/>
+					<Box
+  sx={{
+    position: "relative",
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: "rgba(0, 0, 0, 0.1)",
+      zIndex: 1,
+    },
+  }}
+>
+  <img src="/certificates/photo1.png" alt="test" width="300" />
+</Box>
+
 				</Box>
 
 				{/* Hover Overlay */}
@@ -177,6 +181,7 @@ const Certificate = ({ ImgSertif }) => {
 					</IconButton>
 
 					{/* Modal Image */}
+					{console.log("Full View Img Path:", ImgSertif)}
 					<img
 						src={ImgSertif}
 						alt="Certificate Full View"
